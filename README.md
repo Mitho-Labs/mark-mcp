@@ -22,6 +22,17 @@
 
 ## Connect in 10 Seconds
 
+### Claude.ai with OAuth
+
+1. In [Claude Connectors](https://claude.ai/customize/connectors), choose **Add** → **Add custom connector**. Enter `https://makemark.io/mcp/connect` and click **Continue**.
+2. Set **Sign-in method** to **OAuth** even if Claude suggests **No sign-in**. Keep Claude’s OAuth client (CIMD).
+3. Open **More options**, turn on **Sign in when needed** and click **Add**.
+4. Ask Claude, “Check my Mark balance without creating a record.” If Claude asks for authorization, choose **Reconnect**, sign in to Mark and review the permissions before choosing **Allow**.
+
+You can verify a fingerprint while signed out. Creating a record uses your Mark account balance. To revoke access, open **Connected apps** in [your Mark account](https://makemark.io/account).
+
+See the [connector guide](https://makemark.io/docs#claude-connector) for details. For API keys or x402, keep using `https://makemark.io/mcp`.
+
 ### Claude Code
 
 ```bash
