@@ -9,7 +9,8 @@
 - **Remote Streamable HTTP MCP endpoint:** `https://makemark.io/mcp` (Official MCP Registry ID: `io.makemark/mark`)
 - **MCP Server Card:** `https://makemark.io/mcp/server-card` (also `/.well-known/mcp/server-card.json`)
 - **REST API base:** `https://makemark.io` (`POST /proof`, `POST /verify`, `POST /keys`)
-- **OpenAPI 3.1 (ChatGPT Actions):** `https://makemark.io/.well-known/gpt-actions.json`
+- **OpenAPI 3.1:** `https://makemark.io/openapi.json` (also `/.well-known/gpt-actions.json`)
+- **Prompt for coding agents:** copy it from [makemark.io/docs](https://makemark.io/docs#agent-prompt)
 - **Offline verifier (MIT):** [`@tatastu/mark`](https://www.npmjs.com/package/@tatastu/mark) (`@tatastu/mark/verify/offline`)
 - **Docs & guides:** [makemark.io/docs](https://makemark.io/docs) · [makemark.io/llms.txt](https://makemark.io/llms.txt)
 
@@ -65,7 +66,11 @@ Install the included [`skills/mark-stamp/SKILL.md`](./skills/mark-stamp/SKILL.md
 | Buy prepaid marks | `buy_stamps` | `POST /checkout` | Bearer `pk_…` |
 | Change visibility | `set_visibility` | `PATCH /proof/:id/visibility` | Bearer `pk_…` |
 | Correct creator statement | `correct_statement` | `POST /proof/:id/statement` | Bearer `pk_…` |
-| Revoke a mark | `revoke_proof` | `POST /proof/:id/revoke` | Bearer `pk_…` |
+| Revoke a mark, with a reason | `revoke_proof` | `POST /proof/:id/revoke` | Bearer `pk_…` |
+| Set or change valid dates | `set_validity` | `POST /proof/:id/validity` | Bearer `pk_…` |
+| Check a quote against published text | `check_quote` | `POST /proof/:id/quote` | None |
+| Register a stamped PDF or watermarked image | `register_stamped_copy` | `POST /proof/:id/exports` | Bearer `pk_…` |
+| Mark up to 25 files in one call | (REST only) | `POST /proof/batch` | Bearer `pk_…` |
 | Wallet key challenge / exchange | `wallet_key_challenge`, `create_wallet_key` | `POST /keys/wallet/challenge`, `POST /keys/wallet` | EIP-191 signature |
 | Verified publisher identity | `list_identities`, `create_identity`, `verify_identity` | `GET /identities`, `POST /identities`, `POST /identities/:id/verify` | None / Bearer `pk_…` |
 

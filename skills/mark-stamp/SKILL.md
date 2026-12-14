@@ -11,7 +11,7 @@ identity from a permanent public URL (`https://makemark.io/p/{id}`).
 
 Compute the SHA-256 fingerprint **locally** on the user's machine and send only the
 fingerprint plus the record details they choose—the file bytes are never uploaded to Mark.
-Verification is free forever, for anyone, with no account.
+Checking a file is free, for anyone, with no account. The MIT-licensed offline verifier can check a downloaded record without Mark.
 
 ## When to stamp (and when not to)
 
@@ -32,9 +32,9 @@ Do NOT stamp:
 
 ## Be honest about what a stamp asserts
 
-This is the most important rule. **Never over-claim.** A stamp proves **who signed it and
-when** - provenance from a signer. It does NOT prove authorship, originality, or that the
-content is true.
+This is the most important rule. **Never over-claim.** A mark shows **which account submitted a fingerprint
+and when Mark signed it** - provenance from a signer. It doesn't verify who is behind the
+account, and it does NOT prove authorship, originality, or that the content is true.
 
 - Say: "provenance record", "you stamped this", "sealed", "here's the verify link".
 - Do NOT say: "proves you wrote it", "proves it's original", "certifies the content".
@@ -71,12 +71,15 @@ first, then hash that - the stamp only ever refers to what you hashed.
 use:
 
 - `create_account` - provision a free self-serve API key (`pk_...`) if none is configured
-- `create_proof` - `{ contentHash, contentType?, title?, visibility?, previousProofId?, madeBy?, aiDisclosure?, usageNote?, location? }`
+- `create_proof` - `{ contentHash, contentType?, title?, visibility?, previousProofId?, madeBy?, aiDisclosure?, usageNote?, location?, validFrom?, expiresAt?, publicText?, externalRef?, issuer? }`
 - `verify_proof` - `{ contentHash }` (free, no auth) - returns every mark for a hash
 - `get_proof` / `get_bundle` - inspect status, Arweave anchor, or offline verification bundle
 - `search_proofs` / `list_proofs` - find public marks or your own marks
 - `get_balance` / `buy_stamps` - check balance without creating a mark, or get a Stripe Checkout link
-- `correct_statement` / `revoke_proof` - update a creator statement or revoke a mark forward-only
+- `correct_statement` / `revoke_proof` - update a creator statement, or revoke a mark forward-only with a `reason` (withdrawn, issued_in_error, no_longer_valid, superseded, key_compromise)
+- `set_validity` - set or change a record's valid dates (`validFrom`, `expiresAt`)
+- `check_quote` - check a quote word by word against a public record's published text (free)
+- `register_stamped_copy` - register the hash of a stamped PDF or watermarked image so checks on the copy find the record
 
 To add the MCP server to a Claude Code / Cursor / Windsurf config, point it at
 `https://makemark.io/mcp` and pass the user's Mark API key (if they have one)
