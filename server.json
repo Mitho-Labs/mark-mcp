@@ -3,7 +3,7 @@
   "name": "io.makemark/mark",
   "title": "Mark",
   "description": "Timestamp files and verify cryptographic provenance records directly from your AI agent.",
-  "version": "1.3.0",
+  "version": "1.5.0",
   "websiteUrl": "https://makemark.io",
   "icons": [
     {
