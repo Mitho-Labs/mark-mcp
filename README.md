@@ -19,7 +19,7 @@
 - **Local hashing & privacy:** Files are hashed locally with SHA-256 (FIPS 180-4). File bytes are never uploaded—only the 64-char hex digest and the record details you choose (title, file type, visibility, optional creator/AI disclosure statement) are sent.
 - **Trust anchor:** Every mark receives an instant **Ed25519 (RFC 8032)** signed receipt, then joins a daily **RFC 6962 Merkle batch anchored permanently to Arweave** (Base is an optional additional witness, not currently enabled).
 - **Offline verification:** After daily anchoring, download the JSON bundle (`GET /proof/:id/bundle`) and verify the Ed25519 signature and Merkle inclusion path with zero network calls via `@tatastu/mark`.
-- **Pricing:** Verification is **free forever** with no account. Signed-in accounts at [makemark.io/account](https://makemark.io/account) include **3 free marks/month**; self-serve agent keys (`POST /keys` / `create_account`) include **1 free mark per network**; non-expiring packs start at **$0.50 for 5**; autonomous agents can pay keyless **$0.10 USDC per mark via x402 on Base** (EIP-3009).
+- **Pricing:** Verification is **always free** with no account. Signed-in accounts at [makemark.io/account](https://makemark.io/account) include **3 free marks/month**; self-serve agent keys (`POST /keys` / `create_account`) include **1 free mark per network**; prepaid packs (don't expire while your account is open) start at **$0.50 for 5**; autonomous agents can pay keyless **$0.10 USDC per mark via x402 on Base** (EIP-3009).
 
 ## Connect in 10 Seconds
 
@@ -56,7 +56,7 @@ Install the included [`skills/mark-stamp/SKILL.md`](./skills/mark-stamp/SKILL.md
 | Job | MCP Tool (`https://makemark.io/mcp`) | REST Endpoint (`https://makemark.io`) | Auth |
 | --- | --- | --- | --- |
 | Stamp a SHA-256 hash | `create_proof` | `POST /proof` | Bearer `pk_…` or x402 ($0.10 USDC) |
-| Verify a SHA-256 hash | `verify_proof` | `POST /verify` | None (free forever) |
+| Verify a SHA-256 hash | `verify_proof` | `POST /verify` | None (always free) |
 | Mint a self-serve API key | `create_account` | `POST /keys` | None (1 free mark/network) |
 | Fetch proof record | `get_proof` | `GET /proof/:id` | None (public) or owner key |
 | Download offline bundle | `get_bundle` | `GET /proof/:id/bundle` | None (public) or owner key |

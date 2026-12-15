@@ -71,15 +71,18 @@ first, then hash that - the stamp only ever refers to what you hashed.
 use:
 
 - `create_account` - provision a free self-serve API key (`pk_...`) if none is configured
-- `create_proof` - `{ contentHash, contentType?, title?, visibility?, previousProofId?, madeBy?, aiDisclosure?, usageNote?, location?, validFrom?, expiresAt?, publicText?, externalRef?, issuer? }`
-- `verify_proof` - `{ contentHash }` (free, no auth) - returns every mark for a hash
-- `get_proof` / `get_bundle` - inspect status, Arweave anchor, or offline verification bundle
-- `search_proofs` / `list_proofs` - find public marks or your own marks
+- `create_proof` - `{ contentHash, contentType?, title?, visibility?, previousProofId?, madeBy?, aiDisclosure?, usageNote?, location?, validFrom?, expiresAt?, publicText?, externalRef?, issuer?, cosign? }`
+- `verify_proof` - `{ contentHash }` (free, no auth) - returns every mark (and registered stamped copy) for a hash
+- `get_proof` / `get_bundle` - inspect status, standing, Arweave anchor, or offline verification bundle
+- `search_proofs` / `list_proofs` - find public marks or your own marks (including lookup by `externalRef`)
 - `get_balance` / `buy_stamps` - check balance without creating a mark, or get a Stripe Checkout link
+- `set_visibility` - switch a record between `private` (unlisted) and `public`
 - `correct_statement` / `revoke_proof` - update a creator statement, or revoke a mark forward-only with a `reason` (withdrawn, issued_in_error, no_longer_valid, superseded, key_compromise)
 - `set_validity` - set or change a record's valid dates (`validFrom`, `expiresAt`)
 - `check_quote` - check a quote word by word against a public record's published text (free)
 - `register_stamped_copy` - register the hash of a stamped PDF or watermarked image so checks on the copy find the record
+- `wallet_key_challenge` / `create_wallet_key` - exchange a signed EIP-191 wallet challenge for an API key tied to a paying wallet
+- `list_identities` / `create_identity` / `verify_identity` - browse verified publishers, start a domain/website/GitHub claim, or verify its published token
 
 To add the MCP server to a Claude Code / Cursor / Windsurf config, point it at
 `https://makemark.io/mcp` and pass the user's Mark API key (if they have one)
@@ -98,7 +101,7 @@ curl -sS -X POST https://makemark.io/proof \
 - Creating a mark from an agent or script uses a Bearer API key (`pk_…`) or an x402 USDC
   payment ($0.10/mark). Signed-in human accounts at `https://makemark.io/account` include
   **3 free marks a month**; a self-serve API key gets **one free mark per network**;
-  prepaid packs start at 5 for $0.50 and never expire. If the call returns **503** or
+  prepaid packs start at 5 for $0.50 and don't expire while your account is open. If the call returns **503** or
   **402**, follow its machine-readable `next` and `alternatives` fields. Do NOT retry
   blindly.
 - **Verification is always free and unauthenticated** - `POST /verify` with just a hash
@@ -106,11 +109,11 @@ curl -sS -X POST https://makemark.io/proof \
 
 ### Step 3 - Give the user the verify URL and the byline
 
-The response includes `verifyUrl` and a ready-to-paste `byline` / `bylineHtml`. Return the
-verify URL alongside the finished content, e.g.:
+The response includes `shareUrl` (falling back to `verifyUrl`) and a ready-to-paste `byline` / `bylineHtml`. Return the
+link alongside the finished content, e.g.:
 
-> Stamped. Anyone can verify it here: https://makemark.io/p/proof_…
-> Paste this under your post if you want the badge: `Verified by Mark · <verifyUrl>`
+> Stamped. Anyone can verify it here: https://makemark.io/m/…
+> Paste this under your post if you want the credit line: `On record with Mark · <shareUrl or verifyUrl>`
 
 The verify URL is permanent and works with no login - sharing it is how a reader confirms
 the provenance for themselves.
