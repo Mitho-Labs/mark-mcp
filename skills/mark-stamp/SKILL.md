@@ -101,7 +101,7 @@ curl -sS -X POST https://makemark.io/proof \
 - Creating a mark from an agent or script uses a Bearer API key (`pk_…`) or an x402 USDC
   payment ($0.50/mark). Signed-in human accounts at `https://makemark.io/account` include
   **3 free marks a month**; a self-serve API key gets **one free mark per network**;
-  prepaid packs start at 5 for $0.50 and don't expire while your account is open. If the call returns **503** or
+  prepaid packs start at 10 for $3 and don't expire while your account is open. If the call returns **503** or
   **402**, follow its machine-readable `next` and `alternatives` fields. Do NOT retry
   blindly.
 - **Verification is always free and unauthenticated** - `POST /verify` with just a hash

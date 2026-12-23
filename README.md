@@ -19,7 +19,7 @@
 - **Local hashing & privacy:** Files are hashed locally with SHA-256 (FIPS 180-4). File bytes are never uploaded—only the 64-char hex digest and the record details you choose (title, file type, visibility, optional creator/AI disclosure statement) are sent.
 - **Trust anchor:** Every mark receives an instant **Ed25519 (RFC 8032)** signed receipt, then joins a daily **RFC 6962 Merkle batch anchored permanently to Arweave** (Base is an optional additional witness, not currently enabled).
 - **Offline verification:** After daily anchoring, download the JSON bundle (`GET /proof/:id/bundle`) and verify the Ed25519 signature and Merkle inclusion path with zero network calls via `@tatastu/mark`.
-- **Pricing:** Verification is **always free** with no account. Signed-in accounts at [makemark.io/account](https://makemark.io/account) include **3 free marks/month**; self-serve agent keys (`POST /keys` / `create_account`) include **1 free mark per network**; prepaid packs (don't expire while your account is open) start at **$0.50 for 5**; autonomous agents can pay keyless **$0.50 USDC per mark via x402 on Base** (EIP-3009).
+- **Pricing:** Verification is **always free** with no account. Signed-in accounts at [makemark.io/account](https://makemark.io/account) include **3 free marks/month**; self-serve agent keys (`POST /keys` / `create_account`) include **1 free mark per network**; prepaid packs (don't expire while your account is open) are **$3 for 10**, **$15 for 100** and **$60 for 500** (USD, plus any sales tax, VAT or GST); autonomous agents can pay keyless **$0.50 USDC per mark via x402 on Base** (EIP-3009).
 
 ## Connect in 10 Seconds
 
